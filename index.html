@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MUHAMMAD HAZIQ BIN ISHAK | COMPUTING PORTFOLIO</title>
+
+<!-- Fon: Inter (teks biasa) + JetBrains Mono (tarikh, tag) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+  /* =========================================================
+     1. PEMBOLEHUBAH (CSS VARIABLES) - tukar warna di sini sahaja
+     ========================================================= */
+  :root {
+    --bg:        #0d1117;   /* latar belakang utama */
+    --card:      #161b22;   /* warna kad */
+    --border:    #30363d;   /* garis sempadan nipis */
+    --text:      #e6edf3;   /* teks utama */
+    --muted:     #8b949e;   /* teks kelabu (summary) */
+    --accent:    #58a6ff;   /* biru GitHub */
+    --green:     #3fb950;   /* hijau untuk tarikh */
+    --radius:    14px;
+    --gap:       6px;       /* jarak antara gambar */
+    --font-main: "Inter", "Segoe UI", system-ui, sans-serif;
+    --font-mono: "JetBrains Mono", "Fira Code", Consolas, monospace;
+  }
+
+  /* =========================================================
+     2. LATAR BELAKANG (corak grid titik / dot-matrix)
+     ========================================================= */
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 48px 16px;
+    background-color: var(--bg);
+    background-image: radial-gradient(#30363d 1px, transparent 1px);
+    background-size: 24px 24px;
+    color: var(--text);
+    font-family: var(--font-main);
+  }
+
+  .page-title {
+    max-width: 640px;
+    margin: 0 auto 32px;
+    font-family: var(--font-mono);
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .page-title b { color: var(--accent); font-weight: 500; }
+
+  .cards {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    align-items: center;
+  }
+
+  /* =========================================================
+     3. KAD UTAMA
+     ========================================================= */
+  .card {
+    width: 100%;
+    max-width: 640px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition: border-color .25s, box-shadow .25s, transform .25s;
+  }
+  .card:hover {
+    border-color: var(--accent);
+    box-shadow: 0 0 24px rgba(88, 166, 255, .18);
+    transform: translateY(-2px);
+  }
+
+  /* =========================================================
+     4. BAHAGIAN GAMBAR (1/2 atas) - susunan automatik
+        Bilangan <img> dikesan dengan :has()
+     ========================================================= */
+  .gallery {
+    display: grid;
+    gap: var(--gap);
+    padding: var(--gap);
+    height: 320px;
+    /* Default = 1 gambar: penuh */
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr;
+  }
+  .gallery img {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    object-fit: cover;
+    border-radius: 8px;
+    display: block;
+  }
+
+  /* 2 gambar: sebelah-menyebelah (1x2) */
+  .gallery:has(> img:nth-child(2)) {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  /* 3 gambar: 1 besar kiri, 2 kecil bertingkat kanan */
+  .gallery:has(> img:nth-child(3)) {
+    grid-template-columns: 1.4fr 1fr;
+    grid-template-rows: 1fr 1fr;
+  }
+  .gallery:has(> img:nth-child(3)) > img:first-child {
+    grid-row: 1 / span 2;
+  }
+
+  /* 4 gambar: petak 2x2 */
+  .gallery:has(> img:nth-child(4)) {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+  }
+  .gallery:has(> img:nth-child(4)) > img:first-child {
+    grid-row: auto;
+  }
+
+  /* =========================================================
+     5. BAHAGIAN TEKS (1/2 bawah)
+     ========================================================= */
+  .info { padding: 20px 24px 24px; }
+
+  .date {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--green);
+    background: rgba(63, 185, 80, .12);
+    border: 1px solid rgba(63, 185, 80, .35);
+    padding: 3px 10px;
+    border-radius: 999px;
+  }
+
+  .activity {
+    margin: 14px 0 10px;
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  .summary {
+    margin: 0;
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+  }
+  .tag {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--accent);
+    background: rgba(88, 166, 255, .1);
+    border: 1px solid rgba(88, 166, 255, .3);
+    padding: 3px 10px;
+    border-radius: 999px;
+  }
+
+  /* =========================================================
+     6. TELEFON PINTAR
+     ========================================================= */
+  @media (max-width: 600px) {
+    body { padding: 24px 12px; }
+    .gallery { height: 240px; }
+    .info { padding: 16px; }
+    .activity { font-size: 19px; }
+  }
+</style>
+</head>
+
+<body>
+
+  <div class="page-title">
+<b>MUHAMMAD HAZIQ BIN ISHAK</b> | COMPUTING PORTFOLIO
+  </div>
+
+  <main class="cards">
+
+    <!-- =====================================================
+         CARA TAMBAH KAD BAHARU:
+         1. Copy satu blok <article class="card"> ... </article>
+         2. Tampal di bawah kad terakhir
+         3. Tukar gambar, tarikh, tajuk, summary dan tag
+         Letak 1, 2, 3 atau 4 tag <img> - susunan automatik!
+         ===================================================== -->
+
+    <!-- KAD 1 : 2 gambar -->
+    <article class="card">
+      <div class="gallery">
+        <img src="/images/Poster IT 1.png" alt="Gambar 1">
+        <img src="/images/Poster IT 11.png" alt="Gambar 2">
+      </div>
+      <div class="info">
+        <span class="date">26 OCT 2026</span>
+        <h2 class="activity">ACTIVITY 1: INDUSTRY TALK 1</h2>
+         <p ></p>
+          Attended TIS Industry Talk 1: "From Developer to CEO" by Assoc. Prof. Dr. Hj. Mohamad Hafis Izran bin Ishak (CEO of AR Mechatronics PLT). Learned that great software goes beyond writing code.It starts with solving real user problems and combining technical skills with business acumen to create meaningful real world impact.
+          <h2 class="activity">REFLECTION : </h2>
+          <p class="What I gained">
+          I learned that being a good developer is not only about writing code. The talk showed me that software must solve a real problem for real users, and that technical skills become more valuable when they are combined with business thinking, such as understanding customers and planning a product.
+           <p class="Suggestion for improvement">
+          A short question and answer session or a small group discussion, where students share their own project ideas with the speaker, would make the talk more interactive. Sharing a few early challenges from the speaker's own journey would also help students learn from real experience.
+           <p class="My thoughts">
+          This talk made me realise that I should start building small projects early and think about who will use them, not just whether the code works.
+        </p>
+        <div class="tags">
+          <span class="tag">#UniversitiTeknologiMalaysia</span>
+          <span class="tag">#UTM </span>
+          <span class="tag">#ComputerScience </span>
+          <span class="tag">#TechAndBusiness </span>
+          <span class="tag">#DeveloperToCEO </span>
+          <span class="tag">#IndustrialTalk  </span>
+          <span class="tag">#StudentJourney </span>
+        </div>
+      </div>
+    </article>
+
+        <!-- KAD 2 : 4 gambar -->
+    <article class="card">
+      <div class="gallery">
+        <img src="/images/NALI1.jpeg" alt="Gambar 1">
+        <img src="/images/NALI2.jpeg" alt="Gambar 2">
+        <img src="/images/NALI3.jpeg" alt="Gambar 3">
+        <img src="/images/NALI4.jpeg" alt="Gambar 4">
+      </div>
+      <div class="info">
+        <span class="date">28 OCT 2026</span>
+        <h2 class="activity">ACTIVITY 2 :  NALI 2026</h2>
+        <p ></p>
+          Attended New Academia Learning Innovation (NALI 2026) themed "Human AI Synergy in Pedagogy" at Dewan Sultan Iskandar, UTM. Explored how AI complements human creativity in higher education through the plenary session by Prof. Ts. Dr. Intan Zaurah binti Mat Darus and various educational innovation showcases.
+          <h2 class="activity">REFLECTION : </h2>
+          <p class="What I gained">
+            I learned that AI should be seen as a tool that supports human creativity and learning, not as something that replaces lecturers or students. The innovation showcases also showed me different ways that technology can make lessons more interesting and engaging.
+            <p class="Suggestion for improvement">
+            More hands-on demonstrations where students can try the innovations themselves would make the event more memorable. Some sessions that are written for students, not only for academics, would also help us understand the ideas more easily.
+            <p class="My thoughts">
+            As a computer science student, I want to use AI responsibly to learn faster, while still thinking, writing and solving problems on my own.
+        </p>
+        <div class="tags">
+          <span class="tag">#UniversitiTeknologiMalaysia </span>
+          <span class="tag">#UTM</span>
+          <span class="tag">#NALI2026</span>
+          <span class="tag">#LearningInnovation</span>
+          <span class="tag">#HumanAISynergy </span>
+          <span class="tag">#EdTech </span>
+          <span class="tag">#HigherEducation</span>
+          <span class="tag">#StudentExperience</span>
+        </div>
+      </div>
+    </article>
+
+    <!-- KAD 3 : 3 gambar -->
+    <article class="card">
+      <div class="gallery">
+        <img src="images/Pc Assemble 1.jpeg" alt="Gambar 1">
+        <img src="images/Pc Assemble 2.jpeg" alt="Gambar 2">
+        <img src="images/Pc Assemble 3.jpeg" alt="Gambar 3">
+      </div>
+      <div class="info">
+        <span class="date">04 NOV 2026</span>
+        <h2 class="activity">ACTIVITY 3 : PC ASSEMBLY</h2>
+        <p ></p>
+        Completed a hands-on TIS PC Assembly Lab Session with my groupmates, disassembling and reassembling a desktop PC from scratch. Gained practical experience installing core hardware (motherboard, CPU cooler, RAM, PSU, storage) while practicing proper cable management, hardware troubleshooting, and teamwork.
+        <h2 class="activity">REFLECTION : </h2>
+        <p class="What I gained">
+           Before this lab I only knew the computer parts from theory. By assembling the PC myself, I finally understood how the motherboard, CPU cooler, RAM, power supply and storage connect to each other. I also learned the value of neat cable management and of troubleshooting step by step instead of guessing.
+            <p class="Suggestion for improvement">
+            A simple checklist of the assembly steps and a little more time for each group would help beginners. Group members could also take turns on each task so that everyone gets to install every main component.
+            <p class="My thoughts">
+           Understanding hardware helps me see why software runs fast or slow on different machines. Working with my groupmates and sharing the tasks also made the assembly faster and less stressful.
+        </p>
+        <div class="tags">
+          <span class="tag">#UniversitiTeknologiMalaysia</span>
+          <span class="tag">#UTM </span>
+          <span class="tag">#Teamwork</span>
+          <span class="tag">#ComputerScience</span> 
+          <span class="tag">#PCAssembly</span> 
+          <span class="tag">#ComputerHardware</span>
+          <span class="tag">#HandsOnLearning</span>
+          <span class="tag">#StudentLife</span>
+        </div>
+      </div>
+    </article>
+
+    <!-- KAD 4 : 2 gambar -->
+    <article class="card">
+      <div class="gallery">
+        <img src="/images/industrytalk1.jpeg" alt="Gambar 1">
+         <img src="/images/industrytalk2.png" alt="Gambar 2">
+      </div>
+      <div class="info">
+        <span class="date">09 DEC 2026</span>
+        <h2 class="activity">ACTIVITY 4 : INDUSTRY TALK 4.0</h2>
+        <p ></p>
+          Attended TIS Industrial Talk 4.0: "Future Career for IT Graduates" by Ts. Nor Faiz Bin Muhammad Noor (Bintara Solutions Sdn Bhd). Gained practical insights on current tech industry expectations, balancing technical and soft skills to stay competitive, and preparing early for internships and entry level IT roles.
+          <h2 class="activity">REFLECTION : </h2>
+          <p class="What I gained">
+           I learned that employers look for both technical skills and soft skills such as communication and teamwork. I also understood that I should prepare early for internships by building projects and keeping a portfolio of my work.
+            <p class="Suggestion for improvement">
+          A sample year by year roadmap for IT students, together with real examples of a good CV and portfolio, would give us clearer steps to follow after the talk.
+            <p class="My thoughts">
+           This talk motivated me to keep this e-portfolio updated. I see it as the first step toward showing future employers what I can do.
+        </p>
+        <div class="tags">
+          <span class="tag">#UniversitiTeknologiMalaysia </span>
+          <span class="tag">#UTM</span>
+          <span class="tag">#ComputerScience</span>
+          <span class="tag">#ITCareer</span>
+          <span class="tag">#IndustryTalk</span>
+          <span class="tag">#TechMalaysia </span>
+          <span class="tag">#StudentDevelopment</span>
+        </div>
+      </div>
+    </article>
+
+<!-- KAD 5 : 2 gambar -->
+    <article class="card">
+      <div class="gallery">
+        <img src="/images/industryt3.png" alt="Gambar 1">
+        <img src="/images/industryt4.png" alt="Gambar 2">
+      </div>
+      <div class="info">
+        <span class="date">16 DEC 2026</span>
+        <h2 class="activity">ACTIVITY 5 : INDUSTRY TALK 3.0</h2>
+        <p ></p>
+          Attended TIS Industrial Talk 3.0: "IoT in Action" by Mr Eric Low (AeroGreen Asia Sdn. Bhd.). Explored how Internet of Things (IoT) technologies bridge the digital and physical worlds to drive sustainability, build connected communities, and solve real-world industrial challenges.
+            <h2 class="activity">REFLECTION : </h2>
+            <p class="What I gained">
+          I learned that IoT connects sensors and devices to software so that real world data can be collected and used to make decisions. I also understood how IoT can support sustainability and help communities and industries solve practical problems.
+            <p class="Suggestion for improvement">
+         A live demonstration of an IoT device and its dashboard would make the idea easier to picture. A short list of beginner friendly starter kits for students would also help us try it ourselves.
+            <p class="My thoughts">
+           I am interested in trying a small IoT project in the future. It would combine the hardware knowledge from the PC assembly lab with the software skills I am learning.
+        </p>
+        <div class="tags">
+          <span class="tag">#UniversitiTeknologiMalaysia</span>
+          <span class="tag">#UTM</span>
+          <span class="tag">#IoT </span>
+          <span class="tag">#InternetOfThings</span>
+          <span class="tag">#SmartInnovation</span>
+          <span class="tag">#ComputerScience</span>
+          <span class="tag">#IndustrialTalk</span>
+          <span class="tag">#Sustainability</span>
+        </div>
+      </div>
+    </article>
+
+
+  </main>
+
+</body>
+</html>
